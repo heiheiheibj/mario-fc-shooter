@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "马里奥大战FC",
+  "short_name": "马里奥大战FC",
+  "lang": "zh-CN",
+  "description": "单人闯关、双人合作与同屏对战，挑战 17 关和八场首领连战。支持离线游戏。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10173e",
+  "theme_color": "#1453bf",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

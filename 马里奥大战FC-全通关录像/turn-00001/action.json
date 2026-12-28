@@ -1,0 +1,11 @@
+{
+  "arguments": {
+    "session": "sdk-bafb8a2b-e807-4fe6-a476-adae4b58739c"
+  },
+  "result_error": false,
+  "result_summary": "✅ Session 'sdk-bafb8a2b-e807-4fe6-a476-adae4b58739c' ended.",
+  "t_ms_from_session_start": 17852,
+  "t_start_ms_from_session_start": 17576,
+  "timestamp": "1798315537.860",
+  "tool": "end_session"
+}

@@ -1,0 +1,77 @@
+{
+  "route": "classic",
+  "count": 1,
+  "fps": 60,
+  "frames": 9247,
+  "state": "won",
+  "score": 102960,
+  "secret": false,
+  "elapsed": 8877,
+  "cheat": false,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "开始游戏"
+    },
+    {
+      "start": 131,
+      "title": "01 风车群岛"
+    },
+    {
+      "start": 2618,
+      "title": "02 落日海港"
+    },
+    {
+      "start": 5588,
+      "title": "03 星夜要塞"
+    },
+    {
+      "start": 9007,
+      "title": "全关制霸"
+    }
+  ],
+  "inputs": 2192,
+  "voices": {
+    "@laugh": 1
+  },
+  "events": {
+    "move": 1,
+    "go": 3,
+    "pop": 37,
+    "bomb": 229,
+    "boom": 496,
+    "star": 107,
+    "up": 18,
+    "combo": 42,
+    "spread": 1176,
+    "volley": 80,
+    "alert": 6,
+    "hit": 397,
+    "crash": 3,
+    "clear": 3,
+    "rapid": 89,
+    "charge": 3,
+    "thunder": 4,
+    "win": 1
+  },
+  "peak": 0.46076852083206177,
+  "clears": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ]
+}

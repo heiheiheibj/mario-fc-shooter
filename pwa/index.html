@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1453bf">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="马里奥大战FC">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="17 关复古挑战，支持单人闯关、双人合作与同屏对战。">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<title>马里奥大战FC</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABc0lEQVR42r1UMW7CMBR9pskMkRBGDAxMhRMgUdFcIRm6d22WnCCIStm7pGtv0F6BASROECohMTBUBEVCzAzu0liOQ8CE0CdFcr7t977f9zep0SFKAjsW1IpulEAAYPfzmQoaLVtJANt2lDvXWNOTeyslZH9ynXZN9vL8oT+APp8pCfCMnvZ3qYmvtwc+ttwp/zeev7FtRzj0B8Jqmm+RWY1hVuMUoTiWsfu4L1SDq3GRgOVOM3ZZ7pTH9fEj/xJrSU6jMbMan7VGFhQx2df/xSIin4BdUsBjJ0oylwWYyr3vdQKEKycTA4Bw5Rzt6opIfK6pwpXDCcWYFCcAMOpuuAC7ZRE0+RVMd2K+VarvUuYW6fMZGmuKXifgn0y89D0sfS+1b+l7qJtexuqbdzKp0SETbTJaNkbdDQL6XojQiV74eLxoQvurOjNaNsTqJwuLCoknAACWECdQJY4nr+dvURlWKwuMF00AQJ0WyzjXorIylvELGV+GzoEBYBwAAAAASUVORK5CYII=">
+<style>
+* { box-sizing:border-box; touch-action:none; user-select:none }
+html,body,main { margin:0; width:100%; height:100%; overflow:hidden; background:#10173e }
+body { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+main { position:relative; display:grid; place-items:center; isolation:isolate }
+canvas { display:block; image-rendering:pixelated; image-rendering:crisp-edges; image-rendering:pixelated }
+#buttons { position:absolute; inset:0; pointer-events:none; overflow:hidden }
+button { position:absolute; margin:0; padding:0; background:transparent; border:0; color:transparent; pointer-events:auto; cursor:pointer }
+button:focus { outline:0 }
+button:focus-visible { outline:3px solid #fffceb; outline-offset:1px }
+#loading { position:fixed; color:#ffdc35; font:bold 20px monospace; letter-spacing:4px }
+#loadOverlay { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:24px; background:#10173e; color:#fffdec; text-align:center }
+#loadOverlay[hidden] { display:none }
+#loadCard { width:min(360px,92vw); padding:24px 20px; border:3px solid #75ceff; border-radius:8px; background:#14255b; box-shadow:0 6px 0 #0b1234; touch-action:manipulation }
+#loadTitle { display:block; color:#ffdf29; font-size:24px; letter-spacing:2px }
+#loadMessage { margin:14px 0 18px; color:#c7d7ff; font:600 15px/1.6 system-ui,sans-serif }
+#loadRetry { position:static; display:inline-block; min-width:140px; padding:10px 16px; border:0; border-radius:5px; background:#ffdf29; box-shadow:0 3px 0 #ef821e; color:#10173e; font:800 15px system-ui,sans-serif; touch-action:manipulation }
+#loadRetry[hidden] { display:none }
+#installInfo { width:min(350px,92vw); max-height:92dvh; border:3px solid #75ceff; box-shadow:0 5px 0 #10173e; background:#14255b; color:#fffdec; padding:20px; font:600 15px/1.65 system-ui,sans-serif; touch-action:pan-y }
+#installInfo::backdrop { background:#060c27aa }
+#installInfo h2 { margin:0; color:#ffdf29; font-size:21px }
+#installInfo p { margin:12px 0; touch-action:pan-y }
+#offlineStatus { color:#69f7ff; font-size:14px }
+#installInfo button { position:static; display:block; width:100%; padding:9px; background:#ffdf29; box-shadow:0 3px 0 #ef821e; color:#10173e; font:inherit; font-weight:800 }
+#installInfo button[hidden] { display:none }
+#installInfo #closeInfo { margin-top:9px; background:#244389; box-shadow:none; color:#fffdec }
+</style>
+<script defer src="./game.js?v=7dc3d17160dfbe83"></script>
+</head>
+<body>
+<main aria-label="马里奥大战FC，马里奥与路易吉复古挑战与经典主线">
+<canvas width="640" height="360" aria-label="马里奥大战FC 游戏画面"></canvas>
+<div id="buttons"></div>
+<span id="loading">马里奥大战FC</span>
+<section id="loadOverlay" aria-live="polite">
+  <div id="loadCard">
+    <strong id="loadTitle">马里奥大战FC</strong>
+    <p id="loadMessage">正在加载游戏，请稍候…</p>
+    <button id="loadRetry" type="button" hidden>重新加载</button>
+  </div>
+</section>
+<script>
+(() => {
+  const overlay=document.getElementById('loadOverlay');
+  const message=document.getElementById('loadMessage');
+  const retry=document.getElementById('loadRetry');
+  let closed=false;
+  let slowTimer=setTimeout(()=>{
+    if(!closed)message.textContent='网络较慢，游戏仍在下载。请保持当前页面，或稍后点击重试。';
+  },8000);
+  let failTimer=setTimeout(()=>{
+    if(!closed)fail('游戏文件下载超时，请检查网络后重试。');
+  },30000);
+  function clearTimers(){clearTimeout(slowTimer);clearTimeout(failTimer)}
+  function hide(){closed=true;clearTimers();overlay.hidden=true}
+  function fail(text){if(closed)return;message.textContent=text;retry.hidden=false}
+  retry.onclick=()=>{
+    retry.disabled=true;
+    message.textContent='正在重新连接…';
+    const url=new URL(location.href);
+    url.searchParams.set('retry',Date.now());
+    location.replace(url.href);
+  };
+  window.__gameLoaderHide=hide;
+  window.__gameLoaderFail=fail;
+  window.addEventListener('error',event=>{
+    if(event.target?.tagName==='SCRIPT')fail('游戏文件加载失败，请点击重试。');
+  },true);
+})();
+</script>
+<dialog id="installInfo" aria-labelledby="installTitle">
+  <h2 id="installTitle">安装游戏</h2>
+  <p id="installSteps"></p>
+  <p id="offlineStatus" role="status"></p>
+  <button type="button" id="installNow" hidden>立即安装</button>
+  <button type="button" id="closeInfo">关闭</button>
+</dialog>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "route": "demo",
+  "count": 1,
+  "fps": 60,
+  "frames": 780,
+  "state": "title",
+  "score": 0,
+  "secret": false,
+  "cheat": false,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "开始游戏"
+    }
+  ],
+  "inputs": 0,
+  "voices": {
+    "@ow": 1,
+    "@fall": 2,
+    "@yay": 1,
+    "@woo": 2,
+    "@laugh": 1
+  },
+  "events": {
+    "rifle": 1,
+    "reload": 1,
+    "cannon": 1,
+    "blast": 1,
+    "crash": 1,
+    "hurt": 2,
+    "rescue": 1,
+    "goal": 1,
+    "win": 1,
+    "jab": 1,
+    "kick": 1,
+    "impact": 1,
+    "ko": 1,
+    "freed": 1
+  },
+  "peak": 0.32773298025131226,
+  "clears": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ]
+}
